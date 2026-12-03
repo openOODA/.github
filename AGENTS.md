@@ -15,8 +15,8 @@ self-verification surface (`bin/oogithub`) that proves every metadata invariant 
 
 ## Metadata Surfaces
 
-- `profile/README.md` — public org profile: Root repos, 5-org table with exact
-  repo and package counts, and the 4-tier system-requirements matrix.
+- `profile/README.md` — public org profile: Root repos and 5-org table with exact
+  repo and package counts.
 - `brand/` — org avatar (`avatar.png`/`avatar.svg`) + `option-{a,b,c}/` icon sets:
   all 5 canonical organizations (`@openOODA` Umbrella + `@openOODA-core` + `@openOODA-system` + `@openOODA-apps` + `@openOODA-games`) in `1024×1024` PNG and SVG.
 - `linguist/` — `languages.yml` OODA entry, `heuristics.yml` disambiguation rules,
