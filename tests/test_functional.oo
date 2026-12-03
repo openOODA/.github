@@ -44,7 +44,7 @@ fn t_samples(fs: &FsReadCap) -> Int {
 
 fn t_meta(fs: &FsReadCap) -> Int {
     let mut p: Int = 0;
-    let zsrc: String = "| `7` | `12` | `30` | `20` | `10` | `68` `74` `79` `11` `29`";
+    let zsrc: String = "| `8` | `12` | `30` | `20` | `10` | `68` `75` `80` `11` `29`";
     p = t_expect(meta_counts(zsrc) == 5 && meta_census(zsrc) == 5,
         "count cells + census needles", p);
     let osrc: String = "github.com/openOODA) github.com/openOODA-core)" +
