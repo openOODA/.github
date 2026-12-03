@@ -53,7 +53,7 @@ fn oogithub_target_ok(args: List[String]) -> Bool {
 pub fn oogithub_selftest(fs: &FsReadCap) -> Bool {
     if meta_ver_num(oogithub_version()) < 0 { return false; }
     if !meta_shape("# t\nl1\nl2\nl3\nl4\nl5\nl6\nl7\n") { return false; }
-    let zsrc: String = "| `5` | `12` | `30` | `20` | `10` | `68` `72` `77` `11` `29`";
+    let zsrc: String = "| `7` | `12` | `30` | `20` | `10` | `68` `74` `79` `11` `29`";
     if meta_counts(zsrc) != 5 || meta_census(zsrc) != 5 { return false; }
     let osrc: String = "github.com/openOODA) github.com/openOODA-core)" +
         " github.com/openOODA-system) github.com/openOODA-apps) github.com/openOODA-games)";
