@@ -7,7 +7,7 @@
 // Beats:
 //   1. The fail-closed gate admits a valid register and computes the sector offset.
 //   2. The attenuated child register keeps FsRead and drops FsWrite exactly as declared.
-//   3. Census, repo counts, org links, layer members, and the 11-entry root all hold.
+//   3. Census, repo counts, org links, layer members, and the 12-entry root all hold.
 
 import "linguist/samples/OODA/capreg_attenuation.oo";
 import "linguist/samples/OODA/typestate_machine.oo";
@@ -44,7 +44,7 @@ fn t_samples(fs: &FsReadCap) -> Int {
 
 fn t_meta(fs: &FsReadCap) -> Int {
     let mut p: Int = 0;
-    let zsrc: String = "| `5` | `12` | `27` | `20` | `10` | `65` `69` `74` `11` `26`";
+    let zsrc: String = "| `5` | `12` | `30` | `20` | `10` | `68` `72` `77` `11` `29`";
     p = t_expect(meta_counts(zsrc) == 5 && meta_census(zsrc) == 5,
         "count cells + census needles", p);
     let osrc: String = "github.com/openOODA) github.com/openOODA-core)" +

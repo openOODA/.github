@@ -5,7 +5,7 @@
 // Beats:
 //   1. meta_ver_num folds x.y.z semver digit runs like the constitutional card check.
 //   2. meta_counts + meta_orgs verify the 5-org Repos/Packages cells and org links.
-//   3. meta_census + meta_members verify the 65/69/74 totals and org member needles.
+//   3. meta_census + meta_members verify the 68/72/77 totals and org member needles.
 
 import "ooda-standard/core/primitives/str_extra.oo";
 import "core/meta_law.oo";
@@ -36,7 +36,7 @@ pub fn meta_counts(src: String) -> Int {
     let mut n: Int = 0;
     if str_contains(src, "| `5` |") { n = n + 1; }
     if str_contains(src, "| `12` |") { n = n + 1; }
-    if str_contains(src, "| `27` |") { n = n + 1; }
+    if str_contains(src, "| `30` |") { n = n + 1; }
     if str_contains(src, "| `20` |") { n = n + 1; }
     if str_contains(src, "| `10` |") { n = n + 1; }
     return n;
@@ -44,11 +44,11 @@ pub fn meta_counts(src: String) -> Int {
 
 pub fn meta_census(src: String) -> Int {
     let mut n: Int = 0;
-    if str_contains(src, "`65`") { n = n + 1; }
-    if str_contains(src, "`69`") { n = n + 1; }
-    if str_contains(src, "`74`") { n = n + 1; }
+    if str_contains(src, "`68`") { n = n + 1; }
+    if str_contains(src, "`72`") { n = n + 1; }
+    if str_contains(src, "`77`") { n = n + 1; }
     if str_contains(src, "`11`") { n = n + 1; }
-    if str_contains(src, "`26`") { n = n + 1; }
+    if str_contains(src, "`29`") { n = n + 1; }
     return n;
 }
 
@@ -80,7 +80,7 @@ pub fn meta_profile_ok(fs: &FsReadCap) -> Bool {
     if meta_counts(src) != 5 { return false; }
     if meta_orgs(src) != 5 { return false; }
     if !str_contains(src, "| `4` |") || !str_contains(src, "| `11` |") { return false; }
-    if !str_contains(src, "| `26` |") || !str_contains(src, "| `19` |") { return false; }
+    if !str_contains(src, "| `29` |") || !str_contains(src, "| `19` |") { return false; }
     return str_contains(src, "| `9` |");
 }
 

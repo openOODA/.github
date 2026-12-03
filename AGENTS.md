@@ -7,9 +7,9 @@ it holds the org profile page (`profile/README.md`), the 5-organization brand ic
 gallery (`brand/`), the GitHub Linguist package (`linguist/`), and a native `.oo`
 self-verification surface (`bin/oogithub`) that proves every metadata invariant without stubs.
 
-## Repo Root (11 Entries)
+## Repo Root (12 Entries)
 
-`AGENTS.md` `README.md` `Makefile` `ooda.pkg` `anchor.oo` `cli/` `core/` `tests/`
+`AGENTS.md` `README.md` `LICENSE` `Makefile` `ooda.pkg` `anchor.oo` `cli/` `core/` `tests/`
 = the canonical 8-entry product blueprint **plus** `profile/` (org profile page),
 `brand/` (icon gallery), `linguist/` (grammar + samples + `validate.oo` gate).
 
@@ -26,18 +26,18 @@ self-verification surface (`bin/oogithub`) that proves every metadata invariant 
   check-only leaf never linked into binaries.
 - `tests/` — lean 2-file suite over the linguist samples AND the metadata checkers.
 
-## The Exact Consolidated 5-Organization Ecosystem (74 Repos)
+## The Exact Consolidated 5-Organization Ecosystem (77 Repos)
 
 | Organization | Repos | Members |
 | :--- | :---: | :--- |
 | **`@openOODA`** | `5` | `openOODA`, `catalog`, `install`, `website`, `.github` |
 | **`@openOODA-core`** | `12` | `ooda`, `ooda-bridge`, `ooda-compiler`, `ooda-interface`, `ooda-language`, `ooda-package`, `ooda-runtime`, `ooda-sign`, `ooda-standard`, `ooda-verify`, `ooda-version`, `.github` |
-| **`@openOODA-system`** | `27` | `ooda-archive`, `ooda-authority`, `ooda-boot`, `ooda-bus`, `ooda-compositor`, `ooda-connect`, `ooda-container`, `ooda-data`, `ooda-database`, `ooda-drivers`, `ooda-filesystem`, `ooda-firewall`, `ooda-hardware`, `ooda-health`, `ooda-inference`, `ooda-kernel`, `ooda-network`, `ooda-panel`, `ooda-portal`, `ooda-screensaver`, `ooda-settings`, `ooda-shell`, `ooda-start`, `ooda-theme`, `ooda-vault`, `ooda-web`, `.github` |
+| **`@openOODA-system`** | `30` | `ooda-archive`, `ooda-authority`, `ooda-boot`, `ooda-bus`, `ooda-compositor`, `ooda-connect`, `ooda-container`, `ooda-dashboard`, `ooda-data`, `ooda-database`, `ooda-drivers`, `ooda-filesystem`, `ooda-firewall`, `ooda-firmware`, `ooda-hardware`, `ooda-health`, `ooda-inference`, `ooda-kernel`, `ooda-network`, `ooda-os`, `ooda-panel`, `ooda-portal`, `ooda-screensaver`, `ooda-settings`, `ooda-shell`, `ooda-start`, `ooda-theme`, `ooda-vault`, `ooda-web`, `.github` |
 | **`@openOODA-apps`** | `20` | `ooda-browser`, `ooda-calculator`, `ooda-calendar`, `ooda-camera`, `ooda-chat`, `ooda-clock`, `ooda-code`, `ooda-files`, `ooda-flasher`, `ooda-media`, `ooda-notepad`, `ooda-office`, `ooda-passwords`, `ooda-photos`, `ooda-remote`, `ooda-screenshot`, `ooda-software`, `ooda-studio`, `ooda-terminal`, `.github` |
 | **`@openOODA-games`** | `10` | `ooda-arcade`, `ooda-capella`, `ooda-commander`, `ooda-engine`, `ooda-island`, `ooda-retro`, `ooda-ski`, `ooda-strike`, `ooda-voxel`, `.github` |
 
-**Fleet Census**: `65` product packages (`11` core + `26` system + `19` apps + `9` games) +
-`4` `@openOODA` umbrella repos = `69` product+platform repos + `5` `.github` org-profile repos = `74` total repos. The `11` core packages are `ooda`, `ooda-bridge`, `ooda-compiler`, `ooda-interface`, `ooda-language`, `ooda-package`, `ooda-runtime`, `ooda-sign`, `ooda-standard`, `ooda-verify`, `ooda-version`. The `26` system packages are `ooda-archive`, `ooda-authority`, `ooda-boot`, `ooda-bus`, `ooda-compositor`, `ooda-connect`, `ooda-container`, `ooda-data`, `ooda-database`, `ooda-drivers`, `ooda-filesystem`, `ooda-firewall`, `ooda-hardware`, `ooda-health`, `ooda-inference`, `ooda-kernel`, `ooda-network`, `ooda-panel`, `ooda-portal`, `ooda-screensaver`, `ooda-settings`, `ooda-shell`, `ooda-start`, `ooda-theme`, `ooda-vault`, `ooda-web`. The `19` apps packages are `ooda-browser`, `ooda-calculator`, `ooda-calendar`, `ooda-camera`, `ooda-chat`, `ooda-clock`, `ooda-code`, `ooda-files`, `ooda-flasher`, `ooda-media`, `ooda-notepad`, `ooda-office`, `ooda-passwords`, `ooda-photos`, `ooda-remote`, `ooda-screenshot`, `ooda-software`, `ooda-studio`, `ooda-terminal`. The `9` games packages are `ooda-arcade`, `ooda-capella`, `ooda-commander`, `ooda-engine`, `ooda-island`, `ooda-retro`, `ooda-ski`, `ooda-strike`, `ooda-voxel`.
+**Fleet Census**: `68` product packages (`11` core + `29` system + `19` apps + `9` games) +
+`4` `@openOODA` umbrella repos = `72` product+platform repos + `5` `.github` org-profile repos = `77` total repos. The `11` core packages are `ooda`, `ooda-bridge`, `ooda-compiler`, `ooda-interface`, `ooda-language`, `ooda-package`, `ooda-runtime`, `ooda-sign`, `ooda-standard`, `ooda-verify`, `ooda-version`. The `29` system packages are `ooda-archive`, `ooda-authority`, `ooda-boot`, `ooda-bus`, `ooda-compositor`, `ooda-connect`, `ooda-container`, `ooda-dashboard`, `ooda-data`, `ooda-database`, `ooda-drivers`, `ooda-filesystem`, `ooda-firewall`, `ooda-firmware`, `ooda-hardware`, `ooda-health`, `ooda-inference`, `ooda-kernel`, `ooda-network`, `ooda-os`, `ooda-panel`, `ooda-portal`, `ooda-screensaver`, `ooda-settings`, `ooda-shell`, `ooda-start`, `ooda-theme`, `ooda-vault`, `ooda-web`. The `19` apps packages are `ooda-browser`, `ooda-calculator`, `ooda-calendar`, `ooda-camera`, `ooda-chat`, `ooda-clock`, `ooda-code`, `ooda-files`, `ooda-flasher`, `ooda-media`, `ooda-notepad`, `ooda-office`, `ooda-passwords`, `ooda-photos`, `ooda-remote`, `ooda-screenshot`, `ooda-software`, `ooda-studio`, `ooda-terminal`. The `9` games packages are `ooda-arcade`, `ooda-capella`, `ooda-commander`, `ooda-engine`, `ooda-island`, `ooda-retro`, `ooda-ski`, `ooda-strike`, `ooda-voxel`.
 
 ## Power-of-2 Shape Ladder (`1/2/4/8/16/32/64/128/256`)
 
@@ -56,7 +56,7 @@ self-verification surface (`bin/oogithub`) that proves every metadata invariant 
 - Subcommand dispatch only; `--persona`, `--mode`, `--personas` flags are forbidden and
   every unknown argument or `..` traversal operand refuses with exit `2`.
 - `core/meta_check.oo` proves: `meta_profile_ok` verifies `profile/README.md`'s 5-org repo and package counts plus all 5 org links, while `meta_charter_ok` verifies the Ecosystem & Fleet Census section of `AGENTS.md` (scoped prior to subsequent `##` headings so prose below cannot self-certify it); `meta_ver_num` folds the component semver.
-- `core/meta_law.oo` proves: the 11-entry repo root exists, `AGENTS.md` opens with the
+- `core/meta_law.oo` proves: the 12-entry repo root exists, `AGENTS.md` opens with the
   canonical title, `README.md` links `profile/README.md` + `brand/`, all 30 brand icons
   exist (5 orgs x 3 options x png+svg + avatar pair), and the linguist package is complete.
 
