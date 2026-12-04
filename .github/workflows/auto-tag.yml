@@ -54,18 +54,17 @@ jobs:
       tag: ${{ steps.tag.outputs.tag }}
       created: ${{ steps.tag.outputs.created }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Compute and push next semver tag
+      - name: Clone, compute, and push next semver tag
         id: tag
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          git fetch origin '+refs/tags/*:refs/tags/*' || true
-          HEAD_SHA=$(git rev-parse HEAD)
+          HELPER='!f() { echo "username=x-access-token"; echo "password=${GH_TOKEN}"; }; f'
+          git -c credential.helper="$HELPER" clone --bare "${{ github.server_url }}/${{ github.repository }}.git" repo.git
+          cd repo.git
+          git -c credential.helper="$HELPER" fetch origin '+refs/tags/*:refs/tags/*' '+refs/heads/*:refs/heads/*' || true
+          HEAD_SHA="${{ github.sha }}"
 
           EXISTING=$(git tag --points-at "$HEAD_SHA" 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1 || true)
           if [ -n "$EXISTING" ]; then
@@ -131,7 +130,7 @@ jobs:
           fi
 
           sleep 3
-          git fetch origin '+refs/tags/*:refs/tags/*' || true
+          git -c credential.helper="$HELPER" fetch origin '+refs/tags/*:refs/tags/*' || true
           LATE_TAG=$(git tag --points-at "$HEAD_SHA" 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1 || true)
           if [ -n "$LATE_TAG" ]; then
             echo "Tag ${LATE_TAG} appeared on HEAD after initial check; deferring."
@@ -149,8 +148,8 @@ jobs:
 
           git config user.name "openOODA Auto-Tag"
           git config user.email "ops@openooda.org"
-          git tag -a "$NEW_TAG" -m "auto-tag $NEW_TAG"
-          git push origin "$NEW_TAG"
+          git tag -a "$NEW_TAG" -m "auto-tag $NEW_TAG" "$HEAD_SHA"
+          git -c credential.helper="$HELPER" push origin "$NEW_TAG"
           echo "Created and pushed ${NEW_TAG} (base=${LAST_TAG}, bump=${BUMP})"
           echo "tag=${NEW_TAG}" >> "$GITHUB_OUTPUT"
           echo "created=true" >> "$GITHUB_OUTPUT"
