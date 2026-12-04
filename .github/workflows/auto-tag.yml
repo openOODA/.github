@@ -1,0 +1,156 @@
+name: auto-tag
+
+on:
+  workflow_call:
+    inputs:
+      bump:
+        description: 'Semver bump mode (auto, patch, minor, major)'
+        required: false
+        type: string
+        default: auto
+      dry_run:
+        description: 'Compute next tag without pushing'
+        required: false
+        type: boolean
+        default: false
+    outputs:
+      tag:
+        description: 'Resolved or created semver tag on HEAD'
+        value: ${{ jobs.auto-tag.outputs.tag }}
+      created:
+        description: 'Whether a new tag was pushed (true or false)'
+        value: ${{ jobs.auto-tag.outputs.created }}
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: 'Semver bump override (auto, patch, minor, major)'
+        required: false
+        type: choice
+        default: auto
+        options:
+          - auto
+          - patch
+          - minor
+          - major
+      dry_run:
+        description: 'Compute next tag without pushing'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-tag-${{ github.repository }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  auto-tag:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+      created: ${{ steps.tag.outputs.created }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Compute and push next semver tag
+        id: tag
+        run: |
+          set -euo pipefail
+          git fetch origin '+refs/tags/*:refs/tags/*' || true
+          HEAD_SHA=$(git rev-parse HEAD)
+
+          EXISTING=$(git tag --points-at "$HEAD_SHA" 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1 || true)
+          if [ -n "$EXISTING" ]; then
+            echo "HEAD ($HEAD_SHA) is already tagged with $EXISTING; skipping."
+            echo "tag=${EXISTING}" >> "$GITHUB_OUTPUT"
+            echo "created=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          LAST_TAG=$(git tag --merged "$HEAD_SHA" -l 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1 || true)
+          if [ -z "$LAST_TAG" ]; then
+            LAST_TAG=$(git tag -l 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1 || true)
+          fi
+          [ -z "$LAST_TAG" ] && LAST_TAG="v0.0.0"
+
+          REQ_BUMP="${{ inputs.bump }}"
+          if [ -z "$REQ_BUMP" ]; then
+            REQ_BUMP="auto"
+          fi
+
+          if [ "$REQ_BUMP" = "major" ] || [ "$REQ_BUMP" = "minor" ] || [ "$REQ_BUMP" = "patch" ]; then
+            BUMP="$REQ_BUMP"
+          else
+            if [ "$LAST_TAG" = "v0.0.0" ]; then
+              SUBJECTS=$(git log --format='%s' "$HEAD_SHA")
+              BODIES=$(git log --format='%b' "$HEAD_SHA")
+            else
+              SUBJECTS=$(git log --format='%s' "${LAST_TAG}..${HEAD_SHA}")
+              BODIES=$(git log --format='%b' "${LAST_TAG}..${HEAD_SHA}")
+            fi
+            if printf '%s\n' "$SUBJECTS" | grep -qE '^[a-zA-Z]+(\([^)]+\))?!:' || printf '%s\n' "$BODIES" | grep -qE '^[[:space:]]*BREAKING CHANGE:'; then
+              BUMP="major"
+            elif printf '%s\n' "$SUBJECTS" | grep -qE '^feat(\([^)]+\))?:'; then
+              BUMP="minor"
+            else
+              BUMP="patch"
+            fi
+          fi
+
+          LAST_NUM=${LAST_TAG#v}
+          IFS=. read -r MAJOR MINOR PATCH <<< "$LAST_NUM"
+          if [ "$BUMP" = "major" ]; then
+            MAJOR=$((MAJOR + 1))
+            MINOR=0
+            PATCH=0
+          elif [ "$BUMP" = "minor" ]; then
+            MINOR=$((MINOR + 1))
+            PATCH=0
+          else
+            PATCH=$((PATCH + 1))
+          fi
+          NEW_TAG="v${MAJOR}.${MINOR}.${PATCH}"
+
+          while git rev-parse -q --verify "refs/tags/${NEW_TAG}" >/dev/null; do
+            echo "Tag ${NEW_TAG} already exists; incrementing patch..."
+            PATCH=$((PATCH + 1))
+            NEW_TAG="v${MAJOR}.${MINOR}.${PATCH}"
+          done
+
+          if [[ ! "$NEW_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "ERROR: computed tag '${NEW_TAG}' is malformed (base='${LAST_TAG}')"
+            exit 1
+          fi
+
+          sleep 3
+          git fetch origin '+refs/tags/*:refs/tags/*' || true
+          LATE_TAG=$(git tag --points-at "$HEAD_SHA" 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1 || true)
+          if [ -n "$LATE_TAG" ]; then
+            echo "Tag ${LATE_TAG} appeared on HEAD after initial check; deferring."
+            echo "tag=${LATE_TAG}" >> "$GITHUB_OUTPUT"
+            echo "created=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            echo "DRY RUN: base=${LAST_TAG}, bump=${BUMP}, would create tag=${NEW_TAG}"
+            echo "tag=${NEW_TAG}" >> "$GITHUB_OUTPUT"
+            echo "created=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          git config user.name "openOODA Auto-Tag"
+          git config user.email "ops@openooda.org"
+          git tag -a "$NEW_TAG" -m "auto-tag $NEW_TAG"
+          git push origin "$NEW_TAG"
+          echo "Created and pushed ${NEW_TAG} (base=${LAST_TAG}, bump=${BUMP})"
+          echo "tag=${NEW_TAG}" >> "$GITHUB_OUTPUT"
+          echo "created=true" >> "$GITHUB_OUTPUT"
