@@ -30,14 +30,13 @@ ooda-package install ooda-verify    # 8-hat verifier (quorum_mask=255)
 | [`install`](https://github.com/openOODA/install) | Universal bootstrap installer, bootable Live ISO (`ooda-os-x86_64.iso`), Buildbox, and binary release hub |
 | [`catalog`](https://github.com/openOODA/catalog) | Signed 5-org package registry queried by `ooda-package` |
 | [`website`](https://github.com/openOODA/website) | Static source for [https://openooda.org](https://openooda.org) (`docs/`) |
-| [`judge`](https://github.com/openOODA/judge) | Replays a public finding in a throwaway guest, then fixes it. A comment on the issue is not the verdict |
 | [`.github`](https://github.com/openOODA/.github) | Organization profile, brand icon gallery (`brand/`), and GitHub Linguist grammar (`linguist/`) |
 
 ## 5-Organization Ecosystem
 
 | Icon | Organization&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Repos | Packages | Scope |
 | :---: | :--- | :---: | :---: | :--- |
-| <img src="https://raw.githubusercontent.com/openOODA/.github/master/brand/option-b/openOODA.png" width="28"> | [`@openOODA`](https://github.com/openOODA) | `6` | `5` | Governance charter, website, installer, release hub, signed catalog, and security challenge |
+| <img src="https://raw.githubusercontent.com/openOODA/.github/master/brand/option-b/openOODA.png" width="28"> | [`@openOODA`](https://github.com/openOODA) | `5` | `4` | Governance charter, website, installer, release hub, signed catalog, and security challenge |
 | <img src="https://raw.githubusercontent.com/openOODA/.github/master/brand/option-b/openOODA-core.png" width="28"> | [`@openOODA-core`](https://github.com/openOODA-core) | `12` | `11` | Language, compiler, runtime, standard library, toolchain, VCS, and UI SDK |
 | <img src="https://raw.githubusercontent.com/openOODA/.github/master/brand/option-b/openOODA-system.png" width="28"> | [`@openOODA-system`](https://github.com/openOODA-system) | `30` | `29` | Bootloader, microkernel, drivers, system daemons, desktop shell, and CLI suites |
 | <img src="https://raw.githubusercontent.com/openOODA/.github/master/brand/option-b/openOODA-apps.png" width="28"> | [`@openOODA-apps`](https://github.com/openOODA-apps) | `20` | `19` | Portal-sandboxed desktop, web, office, media, and studio apps |

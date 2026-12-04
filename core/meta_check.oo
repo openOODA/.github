@@ -34,7 +34,7 @@ pub fn meta_ver_num(ver: String) -> Int {
 
 pub fn meta_counts(src: String) -> Int {
     let mut n: Int = 0;
-    if str_contains(src, "| `6` |") { n = n + 1; }
+    if str_contains(src, "| `5` |") { n = n + 1; }
     if str_contains(src, "| `12` |") { n = n + 1; }
     if str_contains(src, "| `30` |") { n = n + 1; }
     if str_contains(src, "| `20` |") { n = n + 1; }
@@ -45,8 +45,8 @@ pub fn meta_counts(src: String) -> Int {
 pub fn meta_census(src: String) -> Int {
     let mut n: Int = 0;
     if str_contains(src, "`68`") { n = n + 1; }
-    if str_contains(src, "`73`") { n = n + 1; }
-    if str_contains(src, "`78`") { n = n + 1; }
+    if str_contains(src, "`72`") { n = n + 1; }
+    if str_contains(src, "`77`") { n = n + 1; }
     if str_contains(src, "`11`") { n = n + 1; }
     if str_contains(src, "`29`") { n = n + 1; }
     return n;
@@ -79,7 +79,7 @@ pub fn meta_profile_ok(fs: &FsReadCap) -> Bool {
     if !meta_shape(src) { return false; }
     if meta_counts(src) != 5 { return false; }
     if meta_orgs(src) != 5 { return false; }
-    if !str_contains(src, "| `5` |") || !str_contains(src, "| `11` |") { return false; }
+    if !str_contains(src, "| `4` |") || !str_contains(src, "| `11` |") { return false; }
     if !str_contains(src, "| `29` |") || !str_contains(src, "| `19` |") { return false; }
     return str_contains(src, "| `9` |");
 }
