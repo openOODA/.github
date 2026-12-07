@@ -40,7 +40,7 @@ ooda-package install ooda-verify    # 8-hat verifier (quorum_mask=255)
 | <img src="https://raw.githubusercontent.com/openOODA/.github/master/brand/option-b/openOODA-core.png" width="28"> | [`@openOODA-core`](https://github.com/openOODA-core) | `12` | `11` | Language, compiler, runtime, standard library, toolchain, VCS, and UI SDK |
 | <img src="https://raw.githubusercontent.com/openOODA/.github/master/brand/option-b/openOODA-system.png" width="28"> | [`@openOODA-system`](https://github.com/openOODA-system) | `30` | `29` | Bootloader, microkernel, drivers, system daemons, desktop shell, and CLI suites |
 | <img src="https://raw.githubusercontent.com/openOODA/.github/master/brand/option-b/openOODA-apps.png" width="28"> | [`@openOODA-apps`](https://github.com/openOODA-apps) | `20` | `19` | Portal-sandboxed desktop, web, office, media, and studio apps |
-| <img src="https://raw.githubusercontent.com/openOODA/.github/master/brand/option-b/openOODA-games.png" width="28"> | [`@openOODA-games`](https://github.com/openOODA-games) | `10` | `9` | Deterministic 2D/3D game engine (`ooda-engine`) and native games & emulation |
+| <img src="https://raw.githubusercontent.com/openOODA/.github/master/brand/option-b/openOODA-games.png" width="28"> | [`@openOODA-games`](https://github.com/openOODA-games) | `11` | `10` | Deterministic 2D/3D game engine (`ooda-engine`) and native games & emulation |
 
 ## License, Security & Public Hub
 

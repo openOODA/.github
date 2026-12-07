@@ -5,7 +5,7 @@
 // Beats:
 //   1. meta_ver_num folds x.y.z semver digit runs like the constitutional card check.
 //   2. meta_counts + meta_orgs verify the 5-org Repos/Packages cells and org links.
-//   3. meta_census + meta_members verify the 68/72/77 totals and org member needles.
+//   3. meta_census + meta_members verify the 69/73/78 totals and org member needles.
 
 import "ooda-standard/core/primitives/str_extra.oo";
 import "core/meta_law.oo";
@@ -38,15 +38,15 @@ pub fn meta_counts(src: String) -> Int {
     if str_contains(src, "| `12` |") { n = n + 1; }
     if str_contains(src, "| `30` |") { n = n + 1; }
     if str_contains(src, "| `20` |") { n = n + 1; }
-    if str_contains(src, "| `10` |") { n = n + 1; }
+    if str_contains(src, "| `11` |") { n = n + 1; }
     return n;
 }
 
 pub fn meta_census(src: String) -> Int {
     let mut n: Int = 0;
-    if str_contains(src, "`68`") { n = n + 1; }
-    if str_contains(src, "`72`") { n = n + 1; }
-    if str_contains(src, "`77`") { n = n + 1; }
+    if str_contains(src, "`69`") { n = n + 1; }
+    if str_contains(src, "`73`") { n = n + 1; }
+    if str_contains(src, "`78`") { n = n + 1; }
     if str_contains(src, "`11`") { n = n + 1; }
     if str_contains(src, "`29`") { n = n + 1; }
     return n;
@@ -73,7 +73,7 @@ pub fn meta_members(src: String) -> Int {
 }
 
 pub fn meta_profile_ok(fs: &FsReadCap) -> Bool {
-    let r: Result[String, String] = oo_read_file(fs, "profile/README.md");
+    let r: Result[String, String] = ooda_read_file(fs, "profile/README.md");
     if r.is_err() { return false; }
     let src: String = match r { Ok(s) => s, Err(_) => "" };
     if !meta_shape(src) { return false; }
@@ -81,11 +81,11 @@ pub fn meta_profile_ok(fs: &FsReadCap) -> Bool {
     if meta_orgs(src) != 5 { return false; }
     if !str_contains(src, "| `4` |") || !str_contains(src, "| `11` |") { return false; }
     if !str_contains(src, "| `29` |") || !str_contains(src, "| `19` |") { return false; }
-    return str_contains(src, "| `9` |");
+    return str_contains(src, "| `10` |");
 }
 
 pub fn meta_charter_ok(fs: &FsReadCap) -> Bool {
-    let ar: Result[String, String] = oo_read_file(fs, "AGENTS.md");
+    let ar: Result[String, String] = ooda_read_file(fs, "AGENTS.md");
     if ar.is_err() { return false; }
     let ag: String = match ar { Ok(s) => s, Err(_) => "" };
     let sec: List[String] = str_split(ag, "## The Exact Consolidated 5-Organization Ecosystem");
