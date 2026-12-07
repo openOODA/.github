@@ -3,7 +3,7 @@
 // Logline: Render the self-verification verbs over the real repository tree - every
 //          verdict comes from core/meta_check.oo + core/meta_law.oo; zero stubs,
 //          zero host relays.
-// Setup: Explicit FsReadCap + EnvCap; ooda-standard ootheme palette resolves the theme verb.
+// Setup: Explicit FsReadCap + EnvCap; ooda-standard theme palette resolves the theme verb.
 // Beats:
 //   1. oogithub_report runs the full metadata verdict (profile+charter+root+brand+linguist+docs).
 //   2. oogithub_status prints the folded PASS/FAIL; oogithub_census lists the 4 orgs.
@@ -13,7 +13,7 @@ import "core/meta_check.oo";
 import "core/meta_law.oo";
 import "cli/component.oo";
 import "ooda-standard/fs/process/env.oo";
-import "ooda-standard/core/app/ui/ootheme.oo";
+import "ooda-standard/core/app/ui/theme.oo";
 
 pub fn oogithub_report(fs: &FsReadCap, json: Bool, deep: Bool) -> Int {
     let ver: String = oogithub_version();
@@ -110,23 +110,23 @@ pub fn oogithub_theme(env: &EnvCap, args: List[String], ver: String) -> Int {
     }
     if tn == "" {
         let et: String = match env_get(env, "OODA_THEME") { Ok(s) => str_trim(s), Err(_) => "" };
-        if et != "" && ootheme_known(et) { tn = et; }
+        if et != "" && theme_known(et) { tn = et; }
     }
     if tn == "" {
         let nc: String = match env_get(env, "NO_COLOR") { Ok(s) => str_trim(s), Err(_) => "" };
         if nc != "" { tn = "no-color"; }
     }
     if tn == "" { tn = "ooda-dark"; }
-    if !ootheme_known(tn) {
+    if !theme_known(tn) {
         println("oogithub " + ver + ": unknown theme " + tn);
         return 2;
     }
-    let p: OoThemePalette = ootheme_resolve(tn);
-    if !ootheme_verify(p) {
+    let p: ThemePalette = theme_resolve(tn);
+    if !theme_verify(p) {
         println("oogithub " + ver + ": theme checksum failed");
         return 1;
     }
-    println(ootheme_tui_frame(p, "oogithub", ver, "Root", "pass"));
+    println(theme_tui_frame(p, "oogithub", ver, "Root", "pass"));
     return 0;
 }
 

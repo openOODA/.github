@@ -27,17 +27,17 @@ fn t_expect(cond: Bool, label: String, p: Int) -> Int {
 
 fn t_samples(fs: &FsReadCap) -> Int {
     let mut p: Int = 0;
-    let fsr: Int = 1 << oo_cap_bit_index("FsReadCap");
-    let fsw: Int = 1 << oo_cap_bit_index("FsWriteCap");
-    let reg64: Int = oo_cap_reg64_pack(7, 1, 1, fsr);
+    let fsr: Int = 1 << ooda_cap_bit_index("FsReadCap");
+    let fsw: Int = 1 << ooda_cap_bit_index("FsWriteCap");
+    let reg64: Int = ooda_cap_reg64_pack(7, 1, 1, fsr);
     p = t_expect(read_sector_gated(reg64, 7, 4) == 2048, "gated sector read", p);
-    let child: Int = child_register(oo_cap_reg64_pack(7, 255, 1, fsr | fsw), 9);
+    let child: Int = child_register(ooda_cap_reg64_pack(7, 255, 1, fsr | fsw), 9);
     p = t_expect(oo_cap_reg64_check(child, 7, 1, fsr) &&
         oo_cap_reg64_check(child, 7, 1, fsw) == false, "child keeps read drops write", p);
     p = t_expect(floor_div(17, 5) == 3 && gcd(12, 18) == 6 && clamp(9, 0, 5) == 5,
         "contracted arithmetic", p);
     p = t_expect(checked_div(8, 2).is_ok() && drive_link() == 18, "div ok + link walk", p);
-    let page: Result[String, String] = oo_read_file(fs, "linguist/samples/OODA/capreg_attenuation.oo");
+    let page: Result[String, String] = ooda_read_file(fs, "linguist/samples/OODA/capreg_attenuation.oo");
     p = t_expect(page.is_ok(), "sample page readable under jail", p);
     return p;
 }

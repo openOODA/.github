@@ -24,15 +24,15 @@ fn t_expect(cond: Bool, label: String, p: Int) -> Int {
 
 fn t_refuse(fs: &FsReadCap) -> Int {
     let mut p: Int = 0;
-    let fsr: Int = 1 << oo_cap_bit_index("FsReadCap");
-    let reg64: Int = oo_cap_reg64_pack(7, 1, 1, fsr);
-    let net_only: Int = oo_cap_reg64_pack(7, 1, 1, 1 << oo_cap_bit_index("NetCap"));
+    let fsr: Int = 1 << ooda_cap_bit_index("FsReadCap");
+    let reg64: Int = ooda_cap_reg64_pack(7, 1, 1, fsr);
+    let net_only: Int = ooda_cap_reg64_pack(7, 1, 1, 1 << ooda_cap_bit_index("NetCap"));
     p = t_expect(read_sector_gated(0, 7, 4) == 0, "forged register refused", p);
     p = t_expect(read_sector_gated(reg64, 8, 4) == 0, "stale epoch refused", p);
     p = t_expect(read_sector_gated(net_only, 7, 4) == 0, "wrong capability refused", p);
     p = t_expect(checked_div(1, 0).is_err(), "zero divisor refused", p);
     p = t_expect(read_sector(reg64, 7, 0 - 1) == 0, "negative sector refused", p);
-    let r: Result[String, String] = oo_read_file(fs, ".." + "/.." + "/etc/" + "passwd");
+    let r: Result[String, String] = ooda_read_file(fs, ".." + "/.." + "/etc/" + "passwd");
     p = t_expect(r.is_err(), "traversal read refused", p);
     return p;
 }

@@ -39,7 +39,7 @@ pub fn meta_root_ok(fs: &FsReadCap) -> Bool {
     if !path_exists(fs, "core") || !path_exists(fs, "tests") { return false; }
     if !path_exists(fs, "profile") || !path_exists(fs, "brand") { return false; }
     if !path_exists(fs, "linguist") { return false; }
-    let ents: List[String] = oo_fs_read_dir(fs, ".");
+    let ents: List[String] = ooda_fs_read_dir(fs, ".");
     let mut i: Int = 0;
     while i < list_len(ents) {
         let name: String = list_get(ents, i);
@@ -74,12 +74,12 @@ pub fn meta_linguist_ok(fs: &FsReadCap) -> Bool {
     if !path_exists(fs, "linguist/validate.oo") { return false; }
     if !path_exists(fs, "linguist/heuristics.yml") { return false; }
     if !path_exists(fs, "linguist/grammars/oo.tmLanguage.json") { return false; }
-    let lr: Result[String, String] = oo_read_file(fs, "linguist/languages.yml");
+    let lr: Result[String, String] = ooda_read_file(fs, "linguist/languages.yml");
     if lr.is_err() { return false; }
     let l: String = match lr { Ok(s) => s, Err(_) => "" };
     if !str_contains(l, "OODA:") { return false; }
     if !str_contains(l, "tm_scope: source.oo") { return false; }
-    let ar: Result[String, String] = oo_read_file(fs, ".gitattributes");
+    let ar: Result[String, String] = ooda_read_file(fs, ".gitattributes");
     if ar.is_err() { return false; }
     let a: String = match ar { Ok(s) => s, Err(_) => "" };
     if !str_contains(a, "linguist-language=OODA") { return false; }
@@ -96,11 +96,11 @@ pub fn meta_linguist_ok(fs: &FsReadCap) -> Bool {
 }
 
 pub fn meta_docs_ok(fs: &FsReadCap) -> Bool {
-    let ar: Result[String, String] = oo_read_file(fs, "AGENTS.md");
+    let ar: Result[String, String] = ooda_read_file(fs, "AGENTS.md");
     if ar.is_err() { return false; }
     let a: String = match ar { Ok(s) => s, Err(_) => "" };
     if !meta_title_ok(a) { return false; }
-    let rr: Result[String, String] = oo_read_file(fs, "README.md");
+    let rr: Result[String, String] = ooda_read_file(fs, "README.md");
     if rr.is_err() { return false; }
     let r: String = match rr { Ok(s) => s, Err(_) => "" };
     if !str_contains(r, "profile/README.md") { return false; }
