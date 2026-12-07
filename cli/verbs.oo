@@ -41,7 +41,7 @@ pub fn oogithub_report(fs: &FsReadCap, json: Bool, deep: Bool) -> Int {
         println("  census: @openOODA-core = 12 repos (11 products + .github)");
         println("  census: @openOODA-system = 30 repos (29 products + .github)");
         println("  census: @openOODA-apps = 20 repos (19 products + .github)");
-        println("  census: @openOODA-games = 10 repos (9 products + .github)");
+        println("  census: @openOODA-games = 11 repos (10 products + .github)");
         println("  census: 69 product packages / 73 platform+product / 78 total repos");
     }
     println("oogithub check (v" + ver + ")");
@@ -81,7 +81,7 @@ pub fn oogithub_census(fs: &FsReadCap) -> Int {
     println("  Core     @openOODA-core    = 12  (11 products + .github)");
     println("  System   @openOODA-system  = 30  (29 products + .github)");
     println("  Apps     @openOODA-apps    = 20  (19 products + .github)");
-    println("  Games    @openOODA-games   = 10  (9 products + .github)");
+    println("  Games    @openOODA-games   = 11  (10 products + .github)");
     println("  69 product packages / 73 platform+product / 78 total repos");
     return 0;
 }
