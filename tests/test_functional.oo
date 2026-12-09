@@ -44,13 +44,13 @@ fn t_samples(fs: &FsReadCap) -> Int {
 
 fn t_meta(fs: &FsReadCap) -> Int {
     let mut p: Int = 0;
-    let zsrc: String = "| `5` | `12` | `30` | `20` | `7` | `65` `69` `74` `11` `29`";
+    let zsrc: String = "| `5` | `12` | `30` | `17` | `7` | `62` `66` `71` `11` `29`";
     p = t_expect(meta_counts(zsrc) == 5 && meta_census(zsrc) == 5,
         "count cells + census needles", p);
     let osrc: String = "github.com/openOODA) github.com/openOODA-core)" +
         " github.com/openOODA-system) github.com/openOODA-apps) github.com/openOODA-games)";
     p = t_expect(meta_orgs(osrc) == 5, "five org links", p);
-    p = t_expect(meta_members("`openOODA` ooda-compiler ooda-shell ooda-browser ooda-engine") == 5,
+    p = t_expect(meta_members("`openOODA` ooda-compiler ooda-shell ooda-terminal ooda-engine") == 5,
         "five layer members", p);
     p = t_expect(meta_ver_num("3.0.1") >= 0 && meta_ver_num("0.0.1") == 1,
         "semver parses", p);
