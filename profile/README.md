@@ -4,7 +4,9 @@ Capability-secure systems language and computing stack where every effect requir
 
 ## Quick Install
 ```sh
-curl -fsSL https://openooda.org/install.sh | bash
+curl -fsSL https://openooda.org/install.oo | bash
+curl.exe -fsSLO https://github.com/openOODA/install/releases/download/hub/ooda-install-windows-x86_64.exe
+ooda-package install ooda-standard ooda-compiler ooda-verify
 ```
 
 ## Scope & Ecosystem
