@@ -2,12 +2,10 @@
 
 Capability-secure systems language and computing stack where every effect requires an explicit, unforgeable capability token.
 
-## Quick Install
-Linux:
-```sh
-curl -fsSL https://openooda.org/install.oo | bash
-```
-Windows: download [ooda-install.exe](https://github.com/openOODA/install/releases/download/hub/ooda-install-windows-x86_64.exe).
+## Quick Install (3-Tier Model)
+- **Standalone Apps:** Single decoupled binaries ([openooda.org/software](https://openooda.org/software)) — zero `openOODA` required; XDG/`%APPDATA%` state.
+- **openOODA Toolchain (Linux):** `curl -fsSL https://openooda.org/install.oo | bash`
+- **openOODA Toolchain (Windows):** download [ooda-install.exe](https://github.com/openOODA/install/releases/download/hub/ooda-install-windows-x86_64.exe).
 
 ## Scope & Ecosystem
 | Repository | Role |
