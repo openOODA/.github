@@ -3,9 +3,17 @@
 Capability-secure systems language and computing stack where every effect requires an explicit, unforgeable capability token.
 
 ## Quick Install
+Linux / Git Bash:
 ```sh
 curl -fsSL https://openooda.org/install.oo | bash
+```
+Windows (PowerShell):
+```powershell
 curl.exe -fsSLO https://github.com/openOODA/install/releases/download/hub/ooda-install-windows-x86_64.exe
+.\ooda-install-windows-x86_64.exe
+```
+With `ooda-package`:
+```sh
 ooda-package install ooda-standard ooda-compiler ooda-verify
 ```
 
@@ -27,8 +35,6 @@ ooda-package install ooda-standard ooda-compiler ooda-verify
 | [`@openOODA-games`](https://github.com/openOODA-games) | Deterministic 2D/3D game engine (`ooda-engine`) and native games |
 
 ## Links
-- **Website & Challenge**: [openooda.org](https://openooda.org) · [openooda.org/challenge](https://openooda.org/challenge)
-- **Releases & Catalog**: [`openOODA/install@hub`](https://github.com/openOODA/install/releases/tag/hub)
-- **Package Registry**: [`openOODA/catalog`](https://github.com/openOODA/catalog)
-- **Issues & Security**: [Issues](https://github.com/openOODA/openOODA/issues)
-- **Advisories**: [Security Advisories](https://github.com/openOODA/openOODA/security/advisories/new)
+- **Site**: [openooda.org](https://openooda.org) · [openooda.org/challenge](https://openooda.org/challenge)
+- **Hub**: [install@hub](https://github.com/openOODA/install/releases/tag/hub) · [catalog](https://github.com/openOODA/catalog)
+- [Issues](https://github.com/openOODA/openOODA/issues) · [Advisories](https://github.com/openOODA/openOODA/security/advisories)
