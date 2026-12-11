@@ -30,18 +30,18 @@
 // `cap_admit` is the canonical gate shape: `-13` on a null register,
 // `-22` on out-of-field-width args checked BEFORE the masking call (a
 // `req_rights` of `999` would silently narrow to `231` and wrongly
-// pass), `-13` on `oo_cap_reg64_check` failure, `0` on admit. `req_caps`
+// pass), `-13` on `ooda_cap_reg64_check` failure, `0` on admit. `req_caps`
 // is hoisted into a `let` so the compiler counts arguments correctly.
 //
 //   fn cap_admit(reg64: Int, epoch: Int, req_rights: Int) -> Int {
-//       let req_caps: Int = 1 << oo_cap_bit_index("FsReadCap");
+//       let req_caps: Int = 1 << ooda_cap_bit_index("FsReadCap");
 //       if reg64 == 0 { return -13; }
 //       if epoch < 0 || req_rights < 0 || req_rights > 255 { return -22; }
-//       if !oo_cap_reg64_check(reg64, epoch, req_rights, req_caps) { return -13; }
+//       if !ooda_cap_reg64_check(reg64, epoch, req_rights, req_caps) { return -13; }
 //       return 0;
 //   }
 //
-// `oo_cap_reg64_attenuate` then restricts a parent register monotonically
+// `ooda_cap_reg64_attenuate` then restricts a parent register monotonically
 // for child delegation; `oo_cap_privacy_attenuate` additionally strips
 // network, camera, mic, and frame bits for privacy handoffs.
 //

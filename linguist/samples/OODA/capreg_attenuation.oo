@@ -4,16 +4,16 @@
 // Setup: Register layout [63:48] epoch16 | [47:40] rights8 | [39:32] badge8 | [31:0] caps32. Zero ambient authority.
 // Beats:
 //   1. cap_admit returns -13 on null reg, -22 on out-of-field-width args BEFORE the mask check, -13 on check failure, else 0.
-//   2. oo_cap_reg64_attenuate monotonically restricts rights and caps for child delegation.
+//   2. ooda_cap_reg64_attenuate monotonically restricts rights and caps for child delegation.
 //   3. verify_contracts.oo runs the six negative-trust asserts against the gate and the child register.
 
 import "ooda-standard/sec/capreg.oo";
 
 fn cap_admit(reg64: Int, epoch: Int, req_rights: Int) -> Int {
-    let req_caps: Int = 1 << oo_cap_bit_index("FsReadCap");
+    let req_caps: Int = 1 << ooda_cap_bit_index("FsReadCap");
     if reg64 == 0 { return -13; }
     if epoch < 0 || req_rights < 0 || req_rights > 255 { return -22; }
-    if !oo_cap_reg64_check(reg64, epoch, req_rights, req_caps) { return -13; }
+    if !ooda_cap_reg64_check(reg64, epoch, req_rights, req_caps) { return -13; }
     return 0;
 }
 
@@ -28,6 +28,6 @@ pub fn read_sector_gated(reg64: Int, epoch: Int, sector: Int) -> Int {
 }
 
 pub fn child_register(parent: Int, badge: Int) -> Int {
-    let child_caps: Int = 1 << oo_cap_bit_index("FsReadCap");
-    return oo_cap_reg64_attenuate(parent, 1, badge, child_caps);
+    let child_caps: Int = 1 << ooda_cap_bit_index("FsReadCap");
+    return ooda_cap_reg64_attenuate(parent, 1, badge, child_caps);
 }

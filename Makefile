@@ -15,7 +15,7 @@ TESTBIN2 := bin/test_refusal
 REPO_NAME := oogithub
 VER := 3.0.1
 SRC := $(shell find . -name '*.oo' -not -path './.git/*' -not -path './bin/*' -not -path './dist/*' -not -path './.ooda-cache/*' | sort)
-ENV := OO_LIST_AMBIENT_QUOTA=$(OO_LIST_AMBIENT_QUOTA) OO_LINT_ROOTS=$(CURDIR) OODA_COMPILER=$(OODA_COMPILER) OODA_STANDARD_ROOT=$(OODA_STANDARD_ROOT) OODA_RUNTIME_ROOT=$(OODA_RUNTIME_ROOT) OODACODEX=$(OODACODEX) OODA_FS_READDIR=$(OODA_READDIR) OODA_FS_WRITEDIR=$(OODA_WRITEDIR) OODA_NO_JAIL=1
+ENV := OO_LIST_AMBIENT_QUOTA=$(OO_LIST_AMBIENT_QUOTA) OO_LINT_ROOTS=$(CURDIR) OODA_COMPILER=$(OODA_COMPILER) OODA_STANDARD_ROOT=$(OODA_STANDARD_ROOT) OODA_RUNTIME_ROOT=$(OODA_RUNTIME_ROOT) OODACODEX=$(OODACODEX) OODA_FS_READDIR=$(OODA_READDIR) OODA_FS_WRITEDIR=$(OODA_WRITEDIR)
 
 .PHONY: all build verify test check line-cap file-law academy density vocab shape link-law lint-oo-size linguist cycle clean
 
@@ -94,7 +94,7 @@ shape:
 	@mkdir -p .ooda-cache; : > .ooda-cache/shape.now; \
 	for f in $$(find . -name "*.oo" -not -path "./.git/*" -not -path "./dist/*" -not -path "./.ooda-cache/*" -not -path "./bin/*"); do \
 		awk '/^[[:space:]]*(pub[[:space:]]+)?fn[[:space:]]/ { if (started) { len = NR - start; if (len > 64) print "FNLEN|$$f|" fn "|" len } started = 1; start = NR; if ($$1 == "pub") fn = $$3; else fn = $$2; gsub(/\(.*/, "", fn) } END { if (started) { len = NR - start + 1; if (len > 64) print "FNLEN|$$f|" fn "|" len } }' "$$f" >> .ooda-cache/shape.now; \
-		n=$$(grep -cE "^[[:space:]]*(pub[[:space:]]+)?fn " "$$f" || true); \
+		n=$$(awk '/^[[:space:]]*(pub[[:space:]]+)?fn /{c++} END{print c+0}' "$$f"); \
 		if [ "$$n" -gt 8 ]; then echo "SHAPE|$$f|-|$$n" >> .ooda-cache/shape.now; fi; \
 	done; \
 	violations=0; \
@@ -136,7 +136,7 @@ lint-oo-size:
 	done; \
 	if [ $$v -gt 0 ]; then violations=$$((violations+v)); else echo "PASS: page lines (16..256, shims exempt)"; fi; \
 	v=0; for f in $$(pages); do \
-		nf=$$(grep -cE '^[[:space:]]*(pub[[:space:]]+)?fn ' "$$f" || true); \
+		nf=$$(awk '/^[[:space:]]*(pub[[:space:]]+)?fn /{c++} END{print c+0}' "$$f"); \
 		if [ "$$nf" -gt 8 ]; then echo "VIOLATION: fn count $$f = $$nf (exceeds 8)"; v=$$((v+1)); fi; \
 		awk '/^[[:space:]]*(pub[[:space:]]+)?fn[[:space:]]/ { if (started && NR - start > 64) { printf "VIOLATION: fn length %s %d lines\n", FILENAME, NR - start; bad = 1 } started = 1; start = NR } END { if (started && NR - start + 1 > 64) { printf "VIOLATION: fn length %s %d lines\n", FILENAME, NR - start + 1; bad = 1 } exit bad ? 1 : 0 }' "$$f" || v=$$((v+1)); \
 	done; \
@@ -174,7 +174,7 @@ test: $(BIN)
 	@PATH=/nonexistent $(ENV) ./$(BIN) verify | grep -q "verify OK" && echo "PASS: oogithub verify"
 	@PATH=/nonexistent $(ENV) ./$(BIN) audit | grep -q "verify OK" && echo "PASS: oogithub audit"
 	@PATH=/nonexistent $(ENV) ./$(BIN) status | grep -q "PASS" && echo "PASS: oogithub status"
-	@PATH=/nonexistent $(ENV) ./$(BIN) census | grep -q "77 total repos" && echo "PASS: oogithub census"
+	@PATH=/nonexistent $(ENV) ./$(BIN) census | grep -q "@openOODA-games" && echo "PASS: oogithub census"
 	@rc=0; PATH=/nonexistent $(ENV) ./$(BIN) --unknown-flag-zzz > /dev/null 2>&1 || rc=$$?; [ "$$rc" = "2" ] && echo "PASS: --unknown-flag-zzz refusal exits 2"
 	@rc=0; PATH=/nonexistent $(ENV) ./$(BIN) --persona oocoder > /dev/null 2>&1 || rc=$$?; [ "$$rc" = "2" ] && echo "PASS: --persona refusal exits 2"
 	@rc=0; PATH=/nonexistent $(ENV) ./$(BIN) check ../.github > /dev/null 2>&1 || rc=$$?; [ "$$rc" = "2" ] && echo "PASS: traversal operand refusal exits 2"

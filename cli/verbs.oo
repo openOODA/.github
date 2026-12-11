@@ -37,16 +37,11 @@ pub fn oogithub_report(fs: &FsReadCap, json: Bool, deep: Bool) -> Int {
         return if ok { 0 } else { 1 };
     }
     if deep {
-        println("  census: Root @openOODA = 5 repos (openOODA catalog install website .github)");
-        println("  census: @openOODA-core = 12 repos (11 products + .github)");
-        println("  census: @openOODA-system = 30 repos (29 products + .github)");
-        println("  census: @openOODA-apps = 16 repos (15 products + .github)");
-        println("  census: @openOODA-games = 7 repos (6 products + .github)");
-        println("  census: 61 product packages / 65 platform+product / 70 total repos");
+        println("  census: @openOODA, @openOODA-core, @openOODA-system, @openOODA-apps, @openOODA-games");
     }
     println("oogithub check (v" + ver + ")");
-    println("  profile  : 5-org table + org links " + (if p_ok { "ok" } else { "FAIL" }));
-    println("  charter  : AGENTS.md census 61/65/70 " + (if c_ok { "ok" } else { "FAIL" }));
+    println("  profile  : 5-org links + count-free " + (if p_ok { "ok" } else { "FAIL" }));
+    println("  charter  : AGENTS.md 5-org roster " + (if c_ok { "ok" } else { "FAIL" }));
     println("  root     : 12 metadata entries " + (if r_ok { "ok" } else { "FAIL" }));
     println("  brand    : 30 org icons on disk " + (if b_ok { "ok" } else { "FAIL" }));
     println("  linguist : OODA package + 9 samples " + (if l_ok { "ok" } else { "FAIL" }));
@@ -74,25 +69,23 @@ pub fn oogithub_census(fs: &FsReadCap) -> Int {
         return 1;
     }
     if !meta_charter_ok(fs) {
-        println("oogithub census: FAIL (AGENTS.md 61/65/70 census unreadable or drifted)");
+        println("oogithub census: FAIL (AGENTS.md 5-org roster unreadable or drifted)");
         return 1;
     }
-    println("  Root     @openOODA         = 5   (openOODA catalog install website .github)");
-    println("  Core     @openOODA-core    = 12  (11 products + .github)");
-    println("  System   @openOODA-system  = 30  (29 products + .github)");
-    println("  Apps     @openOODA-apps    = 16  (15 products + .github)");
-    println("  Games    @openOODA-games   = 7   (6 products + .github)");
-    println("  61 product packages / 65 platform+product / 70 total repos");
+    println("  Root     @openOODA         (openOODA catalog install website .github)");
+    println("  Core     @openOODA-core");
+    println("  System   @openOODA-system");
+    println("  Apps     @openOODA-apps");
+    println("  Games    @openOODA-games");
     return 0;
 }
 
 pub fn oogithub_about() -> Int {
     println("Binary       : oogithub (v" + oogithub_version() + ")");
     println("Organization : openOODA (https://github.com/openOODA/.github)");
-    println("Summary      : Organization profile & governance metadata - census, brand & linguist verification");
+    println("Summary      : Organization profile & governance metadata - 5-org links, brand & linguist verification");
     println("Subcommands  : check,audit,status,verify,census,theme,about,--self-test");
     println("Capabilities : FsRead,Env");
-    println("Census       : 61 product packages, 65 platform+product, 70 total repos");
     return 0;
 }
 

@@ -11,12 +11,12 @@ import "ooda-standard/sec/capreg.oo";
 import "runtime_veneers.oo";
 
 fn uart_hw_admit(reg64: Int, epoch: Int) -> Int {
-    let mmio: Int = 1 << oo_cap_bit_index("MmioCap");
-    let irq: Int = 1 << oo_cap_bit_index("IrqCap");
+    let mmio: Int = 1 << ooda_cap_bit_index("MmioCap");
+    let irq: Int = 1 << ooda_cap_bit_index("IrqCap");
     let req_caps: Int = mmio | irq;
     if reg64 == 0 { return -13; }
     if epoch < 0 { return -22; }
-    if !oo_cap_reg64_check(reg64, epoch, 1, req_caps) { return -13; }
+    if !ooda_cap_reg64_check(reg64, epoch, 1, req_caps) { return -13; }
     return 0;
 }
 
@@ -53,7 +53,7 @@ pub fn main(reg64: Int, epoch: Int) -> Int {
     oo_nostd_uart_init(536936448, 536936452);
     let sent: Int = oo_nostd_uart_write("OODA-L0\n", 8);
     let mask: Int = oo_nostd_cap_mask();
-    let mmio: Int = 1 << oo_cap_bit_index("MmioCap");
+    let mmio: Int = 1 << ooda_cap_bit_index("MmioCap");
     if (mask & mmio) == 0 { return 3; }
     if uart_putc(reg64, epoch, 88) != 0 { return 4; }
     return sent - 8;

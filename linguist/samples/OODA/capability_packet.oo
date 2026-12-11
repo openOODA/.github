@@ -19,8 +19,8 @@ pub fn verify_header(hdr: PacketHeader, reg64: Int) -> Result[Int, String]
     requires hdr.payload_len >= 0 && hdr.payload_len <= 65536
     ensures result >= 0
 {
-    let req_caps: Int = 1 << oo_cap_bit_index("FsReadCap");
-    if !oo_cap_reg64_check(reg64, hdr.epoch, 1, req_caps) {
+    let req_caps: Int = 1 << ooda_cap_bit_index("FsReadCap");
+    if !ooda_cap_reg64_check(reg64, hdr.epoch, 1, req_caps) {
         return Err("refused: capability epoch or rights mask rejected");
     }
     if hdr.magic != 1330921057 {
@@ -30,8 +30,8 @@ pub fn verify_header(hdr: PacketHeader, reg64: Int) -> Result[Int, String]
 }
 
 pub fn main(fs: &FsReadCap, args: List[String]) -> Int {
-    let caps: Int = 1 << oo_cap_bit_index("FsReadCap");
-    let reg64: Int = oo_cap_reg64_pack(1, 1, 1, caps);
+    let caps: Int = 1 << ooda_cap_bit_index("FsReadCap");
+    let reg64: Int = ooda_cap_reg64_pack(1, 1, 1, caps);
     let hdr: PacketHeader = PacketHeader {
         magic: 1330921057,
         epoch: 1,

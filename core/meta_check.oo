@@ -76,12 +76,15 @@ pub fn meta_profile_ok(fs: &FsReadCap) -> Bool {
     let r: Result[String, String] = ooda_read_file(fs, "profile/README.md");
     if r.is_err() { return false; }
     let src: String = match r { Ok(s) => s, Err(_) => "" };
-    if !meta_shape(src) { return false; }
-    if meta_counts(src) != 5 { return false; }
-    if meta_orgs(src) != 5 { return false; }
-    if !str_contains(src, "| `4` |") || !str_contains(src, "| `11` |") { return false; }
-    if !str_contains(src, "| `29` |") || !str_contains(src, "| `15` |") { return false; }
-    return str_contains(src, "| `6` |");
+    if !meta_shape(src) || meta_orgs(src) != 5 { return false; }
+    if str_contains(src, "openOODA-" + "kernel") || str_contains(src, "openOODA-" + "OS") { return false; }
+    if str_contains(src, "openOODA-" + "tools") || str_contains(src, "openOODA-" + "DE") { return false; }
+    if str_contains(src, "openOODA-" + "cloud") || str_contains(src, "openOODA-" + "agents") { return false; }
+    if str_contains(src, "| `5` |") || str_contains(src, "| `12` |") || str_contains(src, "| `30` |") { return false; }
+    if str_contains(src, "| `16` |") || str_contains(src, "| `7` |") || str_contains(src, "| `4` |") { return false; }
+    if str_contains(src, "| `11` |") || str_contains(src, "| `29` |") || str_contains(src, "| `15` |") { return false; }
+    if str_contains(src, "| `6` |") || str_contains(src, "`61`") || str_contains(src, "`65`") { return false; }
+    return !str_contains(src, "`70`") && !str_contains(src, "`74`");
 }
 
 pub fn meta_charter_ok(fs: &FsReadCap) -> Bool {

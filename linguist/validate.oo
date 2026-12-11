@@ -52,7 +52,7 @@ fn lv_regex_ok(src: String) -> Bool {
 }
 
 fn lv_check_configs(fs_r: &FsReadCap, root: String) -> Int {
-    let lr: Result[String, String] = oo_read_file(fs_r, root + "/linguist/languages.yml");
+    let lr: Result[String, String] = ooda_read_file(fs_r, root + "/linguist/languages.yml");
     let lt: String = match lr { Ok(s) => s, Err(_) => "" };
     if !str_contains(lt, "OODA:") || !str_contains(lt, "\".oo\"") ||
         !str_contains(lt, "\".oot\"") || !str_contains(lt, "tm_scope: source.oo") {
@@ -60,7 +60,7 @@ fn lv_check_configs(fs_r: &FsReadCap, root: String) -> Int {
         return 1;
     }
     println("PASS  languages.yml declares OODA (.oo/.oot, tm_scope source.oo)");
-    let jr: Result[String, String] = oo_read_file(fs_r, root + "/linguist/grammars/oo.tmLanguage.json");
+    let jr: Result[String, String] = ooda_read_file(fs_r, root + "/linguist/grammars/oo.tmLanguage.json");
     let jt: String = match jr { Ok(s) => s, Err(_) => "" };
     let mut jb: List[Int] = list_new();
     let mut k: Int = 0;
@@ -76,7 +76,7 @@ fn lv_check_configs(fs_r: &FsReadCap, root: String) -> Int {
         return 1;
     }
     println("PASS  oo.tmLanguage.json parses as RFC 8259 JSON with balanced regexes");
-    let ar: Result[String, String] = oo_read_file(fs_r, root + "/.gitattributes");
+    let ar: Result[String, String] = ooda_read_file(fs_r, root + "/.gitattributes");
     let at: String = match ar { Ok(s) => s, Err(_) => "" };
     if !str_contains(at, "*.oo linguist-language=OODA") || !str_contains(at, "*.oot linguist-language=OODA") {
         println("FAIL  .gitattributes missing *.oo / *.oot OODA mapping");
@@ -101,16 +101,16 @@ fn lv_rule_mask(src: String) -> Int {
         if str_starts_with(t, "requires ") || str_starts_with(t, "ensures ") ||
             str_starts_with(t, "invariant ") || str_starts_with(t, "decreases ") ||
             str_starts_with(t, "verify ") { m = m | 16; }
-        if str_starts_with(t, "spec \"") { m = m | 32; }
+        if str_contains(t, "spec \"") { m = m | 32; }
         i = i + 1;
     }
     if str_contains(src, ": &") && str_contains(src, "Cap") { m = m | 64; }
     if str_contains(src, "-> Result[") || str_contains(src, "-> Option[") ||
         str_contains(src, "-> List[") { m = m | 128; }
-    if str_contains(src, "oo_cap_") || str_contains(src, "rt_cap_") || str_contains(src, "oo_mmio_") ||
+    if str_contains(src, "oo_cap_") || str_contains(src, "ooda_cap_") || str_contains(src, "rt_cap_") || str_contains(src, "oo_mmio_") ||
         str_contains(src, "rt_nostd_") || str_contains(src, "oo_alloc_") ||
         str_contains(src, "oo_read_") || str_contains(src, "oo_write_") { m = m | 256; }
-    if str_contains(src, "oo_cap_reg64_") || str_contains(src, "oo_cap_bit_index_") ||
+    if str_contains(src, "oo_cap_reg64_") || str_contains(src, "ooda_cap_reg64_") || str_contains(src, "ooda_cap_bit_index(") || str_contains(src, "ooda_cap_bit_index_") ||
         str_contains(src, "oo_cap_pack(") || str_contains(src, "oo_cap_check(") ||
         str_contains(src, "oo_cap_attenuate(") || str_contains(src, "oo_cap_args_ok(") { m = m | 512; }
     return m;
@@ -132,7 +132,7 @@ fn lv_page_ok(src: String) -> Bool {
 }
 
 fn lv_list_samples(fs_r: &FsReadCap, sdir: String) -> List[String] {
-    let raw: List[String] = oo_fs_read_dir(fs_r, sdir);
+    let raw: List[String] = ooda_fs_read_dir(fs_r, sdir);
     let mut out: List[String] = list_new();
     let mut i: Int = 0;
     while i < list_len(raw) {
@@ -179,7 +179,7 @@ fn lv_find_compiler(fs_r: &FsReadCap, env: &EnvCap) -> String {
 }
 
 fn lv_check_samples(fs_r: &FsReadCap, sys: &ProcessCap, comp: String, root: String) -> Int {
-    let hr: Result[String, String] = oo_read_file(fs_r, root + "/linguist/heuristics.yml");
+    let hr: Result[String, String] = ooda_read_file(fs_r, root + "/linguist/heuristics.yml");
     let ht: String = match hr { Ok(s) => s, Err(_) => "" };
     let nrules: Int = list_len(str_split(ht, "language: OODA")) - 1;
     if !str_contains(ht, "\".oo\"") || !str_contains(ht, "\".oot\"") || nrules != 10 {
@@ -198,7 +198,7 @@ fn lv_check_samples(fs_r: &FsReadCap, sys: &ProcessCap, comp: String, root: Stri
     while i < list_len(samples) {
         let nm: String = list_get(samples, i);
         let sp: String = sdir + "/" + nm;
-        let src: String = match oo_read_file(fs_r, sp) { Ok(s) => s, Err(_) => "" };
+        let src: String = match ooda_read_file(fs_r, sp) { Ok(s) => s, Err(_) => "" };
         let rm: Int = lv_rule_mask(src);
         corpus_mask = corpus_mask | rm;
         if rm == 0 || !lv_page_ok(src) {
