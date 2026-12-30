@@ -22,7 +22,7 @@ Capability-secure systems language and computing stack where every effect requir
 | [`@openOODA-core`](https://github.com/openOODA-core) | Language, native compiler, LLVM IR runtime, stdlib, and UI SDK |
 | [`@openOODA-system`](https://github.com/openOODA-system) | Bootloader, microkernel, drivers, daemons, desktop, and CLI |
 | [`@openOODA-apps`](https://github.com/openOODA-apps) | Portal-sandboxed native `.oo` desktop and `ooda-frame` apps |
-| [`@openOODA-games`](https://github.com/openOODA-games) | Deterministic 2D/3D game engine (`ooda-engine`) and native games |
+| [`@openOODA-games`](https://github.com/openOODA-games) | Native games built on `ooda-engine` |
 
 ## Links
 - **Site**: [openooda.org](https://openooda.org) · [openooda.org/challenge](https://openooda.org/challenge)
