@@ -1,0 +1,230 @@
+name: Build and publish an openOODA package
+
+on:
+  workflow_call:
+    inputs:
+      package_name:
+        required: true
+        type: string
+      source_repository:
+        required: true
+        type: string
+      source_ref:
+        required: true
+        type: string
+      ci_ref:
+        required: true
+        type: string
+      run_id:
+        required: true
+        type: string
+      artifact_files:
+        required: true
+        type: string
+      make_targets:
+        required: false
+        default: clean all build-all
+        type: string
+      dry_run:
+        required: false
+        default: true
+        type: boolean
+    secrets:
+      OO_SOURCE_TOKEN:
+        required: true
+      FORGEJO_TOKEN:
+        required: true
+      OO_FORGEJO_BASE_URL:
+        required: true
+      OO_MINISIGN_KEY_CONTENT:
+        required: true
+      OO_CBOM_SK_CONTENT:
+        required: true
+      OO_CBOM_SK2_CONTENT:
+        required: true
+      OO_CBOM_PK_CONTENT:
+        required: true
+      OO_CBOM_PK2_CONTENT:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ooda-build
+    timeout-minutes: 180
+    env:
+      OO_WORK_ROOT: ${{ github.workspace }}
+      PACKAGE_NAME: ${{ inputs.package_name }}
+      SOURCE_REF: ${{ inputs.source_ref }}
+      RUN_ID: ${{ inputs.run_id }}
+      ARTIFACT_FILES: ${{ inputs.artifact_files }}
+      MAKE_TARGETS: ${{ inputs.make_targets }}
+    steps:
+      - name: Check out shared CI helpers
+        uses: https://data.forgejo.org/actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: openOODA/.github
+          ref: ${{ inputs.ci_ref }}
+          path: ci
+          token: ${{ secrets.OO_SOURCE_TOKEN }}
+          persist-credentials: false
+      - name: Check out package source
+        uses: https://data.forgejo.org/actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: ${{ inputs.source_repository }}
+          ref: ${{ inputs.source_ref }}
+          path: source
+          token: ${{ secrets.OO_SOURCE_TOKEN }}
+          persist-credentials: false
+      - name: Build, test, and pack exact artifacts
+        run: bash ci/.forgejo/scripts/package_artifacts.sh build
+      - name: Transfer unsigned artifacts to the publish job
+        uses: https://data.forgejo.org/forgejo/upload-artifact@16871d9e8cfcf27ff31822cac382bbb5450f1e1e
+        with:
+          name: ooda-package-${{ inputs.package_name }}-${{ inputs.run_id }}
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 1
+
+  publish:
+    needs: build
+    runs-on: ooda-publish
+    timeout-minutes: 180
+    env:
+      OO_WORK_ROOT: ${{ github.workspace }}
+      PACKAGE_NAME: ${{ inputs.package_name }}
+      SOURCE_REF: ${{ inputs.source_ref }}
+      RUN_ID: ${{ inputs.run_id }}
+      ARTIFACT_FILES: ${{ inputs.artifact_files }}
+      FORGEJO_BASE_URL: ${{ secrets.OO_FORGEJO_BASE_URL }}
+      FORGEJO_REPO: openOODA/install
+      OO_HUB_RELEASE: hub
+      OO_KEY_DIR: /tmp/ooda-publish-keys
+      OO_MINISIGN_KEY: /tmp/ooda-publish-keys/registry.key
+      MINISIGN_KEY: /tmp/ooda-publish-keys/registry.key
+      OO_CBOM_SK: /tmp/ooda-publish-keys/cbom.mldsa87.sk
+      OO_CBOM_SK2: /tmp/ooda-publish-keys/cbom.slh256f.sk
+      OO_CBOM_PK: /tmp/ooda-publish-keys/cbom.mldsa87.pk
+      OO_CBOM_PK2: /tmp/ooda-publish-keys/cbom.slh256f.pk
+    steps:
+      - name: Check out shared CI helpers
+        uses: https://data.forgejo.org/actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: openOODA/.github
+          ref: ${{ inputs.ci_ref }}
+          path: ci
+          token: ${{ secrets.OO_SOURCE_TOKEN }}
+          persist-credentials: false
+      - name: Check out package metadata without executing it
+        uses: https://data.forgejo.org/actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: ${{ inputs.source_repository }}
+          ref: ${{ inputs.source_ref }}
+          path: source
+          token: ${{ secrets.OO_SOURCE_TOKEN }}
+          persist-credentials: false
+      - name: Check out public catalog
+        uses: https://data.forgejo.org/actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: openOODA/catalog
+          ref: master
+          path: catalog
+          persist-credentials: false
+      - name: Check out public installer
+        uses: https://data.forgejo.org/actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: openOODA/install
+          ref: master
+          path: install
+          persist-credentials: false
+      - name: Download exact build artifacts
+        uses: https://data.forgejo.org/forgejo/download-artifact@d8d0a99033603453ad2255e58720b460a0555e1e
+        with:
+          name: ooda-package-${{ inputs.package_name }}-${{ inputs.run_id }}
+          path: artifacts/
+      - name: Verify artifact manifest, hashes, and binary formats
+        run: bash ci/.forgejo/scripts/package_artifacts.sh verify
+      - name: Provision signing files inside the ephemeral publish container
+        env:
+          REGISTRY_KEY_CONTENT: ${{ secrets.OO_MINISIGN_KEY_CONTENT }}
+          CBOM_SK_CONTENT: ${{ secrets.OO_CBOM_SK_CONTENT }}
+          CBOM_SK2_CONTENT: ${{ secrets.OO_CBOM_SK2_CONTENT }}
+          CBOM_PK_CONTENT: ${{ secrets.OO_CBOM_PK_CONTENT }}
+          CBOM_PK2_CONTENT: ${{ secrets.OO_CBOM_PK2_CONTENT }}
+        run: |
+          set -euo pipefail
+          umask 077
+          rm -rf "$OO_KEY_DIR"
+          mkdir -p "$OO_KEY_DIR"
+          printf '%s\n' "$REGISTRY_KEY_CONTENT" > "$OO_MINISIGN_KEY"
+          printf '%s\n' "$CBOM_SK_CONTENT" > "$OO_CBOM_SK"
+          printf '%s\n' "$CBOM_SK2_CONTENT" > "$OO_CBOM_SK2"
+          printf '%s\n' "$CBOM_PK_CONTENT" > "$OO_CBOM_PK"
+          printf '%s\n' "$CBOM_PK2_CONTENT" > "$OO_CBOM_PK2"
+          chmod 0600 "$OO_KEY_DIR"/*
+          for file in "$OO_KEY_DIR"/*; do test -s "$file"; done
+      - name: Verify hub state, sign, and run catalog/install gates
+        run: bash ci/.forgejo/scripts/forgejo_publish.sh prepare
+      - name: Replace release assets and verify remote readback
+        if: ${{ !inputs.dry_run }}
+        env:
+          FORGEJO_TOKEN: ${{ secrets.FORGEJO_TOKEN }}
+        run: bash ci/.forgejo/scripts/forgejo_publish.sh upload
+      - name: Configure ephemeral metadata Git credentials
+        if: ${{ !inputs.dry_run }}
+        env:
+          FORGEJO_TOKEN: ${{ secrets.FORGEJO_TOKEN }}
+        run: bash ci/.forgejo/scripts/forgejo_git_auth.sh openOODA/catalog openOODA/install
+      - name: Push reviewed catalog and installer metadata
+        if: ${{ !inputs.dry_run }}
+        env:
+          FORGEJO_TOKEN: ${{ secrets.FORGEJO_TOKEN }}
+        run: bash ci/.forgejo/scripts/push_release_metadata.sh
+      - name: Remove ephemeral signing files
+        if: ${{ always() }}
+        run: rm -rf "$OO_KEY_DIR"
+
+  website:
+    needs: publish
+    if: ${{ !inputs.dry_run }}
+    runs-on: ooda-publish
+    timeout-minutes: 60
+    env:
+      OO_WORK_ROOT: ${{ github.workspace }}
+      PACKAGE_NAME: ${{ inputs.package_name }}
+    steps:
+      - name: Check out shared CI helpers
+        uses: https://data.forgejo.org/actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: openOODA/.github
+          ref: ${{ inputs.ci_ref }}
+          path: ci
+          token: ${{ secrets.OO_SOURCE_TOKEN }}
+          persist-credentials: false
+      - name: Check out updated public catalog
+        uses: https://data.forgejo.org/actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: openOODA/catalog
+          ref: master
+          path: catalog
+          persist-credentials: false
+      - name: Check out public website
+        uses: https://data.forgejo.org/actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: openOODA/website
+          ref: master
+          path: website
+          persist-credentials: false
+      - name: Regenerate and gate public metadata
+        run: bash ci/.forgejo/scripts/push_website_metadata.sh gate
+      - name: Configure ephemeral website Git credentials
+        env:
+          FORGEJO_TOKEN: ${{ secrets.FORGEJO_TOKEN }}
+        run: bash ci/.forgejo/scripts/forgejo_git_auth.sh openOODA/website
+      - name: Push reviewed public metadata
+        env:
+          FORGEJO_TOKEN: ${{ secrets.FORGEJO_TOKEN }}
+        run: bash ci/.forgejo/scripts/push_website_metadata.sh push

@@ -76,7 +76,11 @@ pub fn meta_profile_ok(fs: &FsReadCap) -> Bool {
     let r: Result[String, String] = ooda_read_file(fs, "profile/README.md");
     if r.is_err() { return false; }
     let src: String = match r { Ok(s) => s, Err(_) => "" };
-    if !meta_shape(src) || meta_orgs(src) != 5 { return false; }
+    if !meta_shape(src) { return false; }
+    if !str_contains(src, "@openOODA") || !str_contains(src, "@openOODA-private") { return false; }
+    if !str_contains(src, "github.com/openOODA/openOODA") || !str_contains(src, "github.com/openOODA/install") { return false; }
+    if !str_contains(src, "github.com/openOODA/catalog") || !str_contains(src, "github.com/openOODA/website") { return false; }
+    if !str_contains(src, "github.com/openOODA/.github") { return false; }
     if str_contains(src, "openOODA-" + "kernel") || str_contains(src, "openOODA-" + "OS") { return false; }
     if str_contains(src, "openOODA-" + "tools") || str_contains(src, "openOODA-" + "DE") { return false; }
     if str_contains(src, "openOODA-" + "cloud") || str_contains(src, "openOODA-" + "agents") { return false; }
@@ -91,11 +95,10 @@ pub fn meta_charter_ok(fs: &FsReadCap) -> Bool {
     let ar: Result[String, String] = ooda_read_file(fs, "AGENTS.md");
     if ar.is_err() { return false; }
     let ag: String = match ar { Ok(s) => s, Err(_) => "" };
-    let sec: List[String] = str_split(ag, "## The Exact Consolidated 5-Organization Ecosystem");
-    if list_len(sec) < 2 { return false; }
-    let body: String = list_get(str_split(list_get(sec, 1), "\n## "), 0);
-    if !str_contains(body, "**Fleet Census**:") || meta_counts(body) != 5 { return false; }
-    return meta_census(body) == 5 && meta_members(body) == 5;
+    if !str_contains(ag, "profile/README.md") || !str_contains(ag, "brand/") { return false; }
+    if !str_contains(ag, "linguist/") || !str_contains(ag, "@openOODA") { return false; }
+    return str_contains(ag, "openOODA") && str_contains(ag, "catalog") &&
+        str_contains(ag, "install") && str_contains(ag, "website") && str_contains(ag, ".github");
 }
 
 pub fn meta_repo_ok(fs: &FsReadCap) -> Bool {

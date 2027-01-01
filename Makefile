@@ -25,7 +25,7 @@ build: $(BIN)
 
 $(BIN): $(SRC)
 	@mkdir -p bin .ooda-cache
-	$(ENV) $(OODA_COMPILER) build cli/main.oo -o $(BIN)
+	$(ENV) $(OODA_COMPILER) build --target x86_64-linux cli/main.oo -o $(BIN)
 	@chmod +x $(BIN)
 	@echo "built $(BIN)"
 
@@ -159,14 +159,14 @@ linguist:
 	@$(MAKE) -C linguist check
 
 cycle:
-	@$(OODA_VERIFY) cycle . --json
+	@$(ENV) $(OODA_VERIFY) cycle . --json
 
 verify: line-cap file-law academy density vocab shape link-law lint-oo-size check
 
 test: $(BIN)
 	@mkdir -p .ooda-cache
-	@$(ENV) $(OODA_COMPILER) build tests/test_functional.oo -o $(TESTBIN) > /dev/null
-	@$(ENV) $(OODA_COMPILER) build tests/test_refusal.oo -o $(TESTBIN2) > /dev/null
+	@$(ENV) $(OODA_COMPILER) build --target x86_64-linux tests/test_functional.oo -o $(TESTBIN) > /dev/null
+	@$(ENV) $(OODA_COMPILER) build --target x86_64-linux tests/test_refusal.oo -o $(TESTBIN2) > /dev/null
 	@PATH=/nonexistent $(ENV) ./$(TESTBIN) | grep -q "PASS: functional" && echo "PASS: functional suite under PATH=/nonexistent"
 	@PATH=/nonexistent $(ENV) ./$(TESTBIN2) | grep -q "PASS: refusal" && echo "PASS: refusal suite under PATH=/nonexistent"
 	@PATH=/nonexistent $(ENV) ./$(BIN) check . | grep -q "verify OK" && echo "PASS: oogithub check ."

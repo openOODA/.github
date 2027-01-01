@@ -1,0 +1,43 @@
+ARG BASE_IMAGE=registry.fedoraproject.org/fedora:45@sha256:80453254a458db9618307b3cc5148d5ecc80cc900d5f666d2a9de3590718e18e
+FROM ${BASE_IMAGE}
+
+RUN dnf -y install \
+        bash \
+        binutils \
+        bzip2 \
+        ca-certificates \
+        coreutils \
+        curl \
+        diffutils \
+        file \
+        findutils \
+        gawk \
+        git \
+        grep \
+        gzip \
+        jq \
+        make \
+        minisign \
+        nodejs \
+        openssl \
+        procps-ng \
+        python3 \
+        sed \
+        tar \
+        unzip \
+        util-linux \
+        which \
+        xz \
+        zip \
+        zstd \
+    && dnf clean all \
+    && rm -rf /var/cache/dnf
+
+COPY openooda /root/.openooda
+
+ENV HOME=/root \
+    PATH=/root/.openooda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+    OODA_LOCAL_ONLY=1
+
+RUN mkdir -p /workspace && chmod 0777 /workspace
+WORKDIR /workspace
