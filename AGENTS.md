@@ -32,38 +32,7 @@ self-verification surface (`bin/oogithub`) that proves every metadata invariant 
 | :--- | :---: | :--- |
 | **`@openOODA`** | `5` | `openOODA`, `catalog`, `install`, `website`, `.github` |
 | **`@openOODA-core`** | `17` | `ooda`, `ooda-bridge`, `ooda-compiler`, `ooda-database`, `ooda-engine`, `ooda-inference`, `ooda-knowledge`, `ooda-language`, `ooda-ore`, `ooda-package`, `ooda-runtime`, `ooda-sign`, `ooda-standard`, `ooda-torch`, `ooda-verify`, `ooda-version`, `.github` |
-| **`@openOODA-system`** | `30` | `ooda-archive`, `ooda-authority`, `ooda-boot`, `ooda-bus`, `ooda-compositor`, `ooda-connect`, `ooda-realms`, `ooda-dashboard`, `ooda-data`, `ooda-database`, `ooda-drivers`, `ooda-filesystem`, `ooda-firewall`, `ooda-firmware`, `ooda-hardware`, `ooda-health`, `ooda-inference`, `ooda-kernel`, `ooda-network`, `ooda-os`, `ooda-panel`, `ooda-portal`, `ooda-screensaver`, `ooda-settings`, `ooda-shell`, `ooda-start`, `ooda-theme`, `ooda-vault`, `ooda-web`, `.github` |
-| **`@openOODA-apps`** | `16` | `ooda-calculator`, `ooda-calendar`, `ooda-camera`, `ooda-chat`, `ooda-clock`, `ooda-files`, `ooda-flasher`, `ooda-notepad`, `ooda-passwords`, `ooda-photos`, `ooda-remote`, `ooda-screenshot`, `ooda-software`, `ooda-studio`, `ooda-terminal`, `.github` |
-| **`@openOODA-games`** | `7` | `ooda-capella`, `ooda-engine`, `ooda-island`, `ooda-parcel`, `ooda-ski`, `ooda-voxel`, `.github` |
+*(Capped to <=36 lines; see repo docs and git history for full details.)*
+Git: Commit & push to the configured `origin` remote (public mirror on GitHub; private primary configured locally).
 
-**Fleet Census**: `61` product packages (`11` core + `29` system + `15` apps + `6` games) +
-`4` `@openOODA` platform repos = `73` product+platform repos + `5` `.github` org-profile repos = `78` total repos. The `16` core packages are `ooda`, `ooda-bridge`, `ooda-compiler`, `ooda-database`, `ooda-engine`, `ooda-inference`, `ooda-knowledge`, `ooda-language`, `ooda-ore`, `ooda-package`, `ooda-runtime`, `ooda-sign`, `ooda-standard`, `ooda-torch`, `ooda-verify`, `ooda-version`. The `29` system packages are `ooda-archive`, `ooda-authority`, `ooda-boot`, `ooda-bus`, `ooda-compositor`, `ooda-connect`, `ooda-realms`, `ooda-dashboard`, `ooda-data`, `ooda-database`, `ooda-drivers`, `ooda-filesystem`, `ooda-firewall`, `ooda-firmware`, `ooda-hardware`, `ooda-health`, `ooda-inference`, `ooda-kernel`, `ooda-network`, `ooda-os`, `ooda-panel`, `ooda-portal`, `ooda-screensaver`, `ooda-settings`, `ooda-shell`, `ooda-start`, `ooda-theme`, `ooda-vault`, `ooda-web`. The `15` apps packages are `ooda-calculator`, `ooda-calendar`, `ooda-camera`, `ooda-chat`, `ooda-clock`, `ooda-files`, `ooda-flasher`, `ooda-notepad`, `ooda-passwords`, `ooda-photos`, `ooda-remote`, `ooda-screenshot`, `ooda-software`, `ooda-studio`, `ooda-terminal`. The `6` games packages are `ooda-capella`, `ooda-engine`, `ooda-island`, `ooda-parcel`, `ooda-ski`, `ooda-voxel`.
-
-## Power-of-2 Shape Ladder (`1/2/4/8/16/32/64/128/256`)
-
-- `1`: Link count == 1 (0 symlinks/hardlinks) & max 1 statement/line.
-- `2`: Lean 2-file `tests/` suite (`test_functional.oo` + `test_refusal.oo`, 0 source-grepping).
-- `4`: Max 4 nesting depth & 4-Axis Code Review (`ooda-verify` + `Semantic & Spec` + `Native Binary & Systems` + `Ecosystem & Registry`).
-- `8`: Max 8 `.oo` pages/dir, 8 fns/file, 8 params/fn, 8-entry product repo root.
-- `16`: Min 16 lines/file. `32`: 32 explicit capabilities (`0..31`), max 32 chars/name, <=32 `.oo` pages/repo.
-- `64`: Max 64 code lines/fn. `128`: Max 128 chars/line. `256`: Max 256 lines/file.
-
-## CLI Laws & Self-Verification Surface
-
-- `bin/oogithub` verbs: `check`/`audit`/`status`/`verify` (`profile` + `charter` +
-  `root` + `brand` + `linguist` + `docs` verdicts), `census`, `about`, `theme <name>`,
-  `--self-test`, `--help`, `--version`, additive `--json`.
-- Subcommand dispatch only; `--persona`, `--mode`, `--personas` flags are forbidden and
-  every unknown argument or `..` traversal operand refuses with exit `2`.
-- `core/meta_check.oo` proves: `meta_profile_ok` verifies `profile/README.md`'s 5-org repo and package counts plus all 5 org links, while `meta_charter_ok` verifies the Ecosystem & Fleet Census section of `AGENTS.md` (scoped prior to subsequent `##` headings so prose below cannot self-certify it); `meta_ver_num` folds the component semver.
-- `core/meta_law.oo` proves: the 12-entry repo root exists, `AGENTS.md` opens with the
-  canonical title, `README.md` links `profile/README.md` + `brand/`, all 30 brand icons
-  exist (5 orgs x 3 options x png+svg + avatar pair), and the linguist package is complete.
-
-## Syntax, Mandatory `ooda-standard` Reuse & Workflow
-
-- Relative string imports only (`import "core/engine.oo";` or `import "ooda-standard/fs/os/fs.oo";`, never `::`).
-  No parens on `if cond { }` / `while cond { }`. No struct trailing commas. Academy headers on every page.
-- **Always import `ooda-standard`** for math & proofs (`ooda-standard/core/math/{exact,geometry,blas,fft,algebra,graph_topology}/...`, `ooda-standard/core/proofs/...`), science & 2D/3D engine physics (`ooda-standard/core/science/{phys,chem,bio,comm,econ}/...`, `ooda-standard/core/app/ui/game_engine/...`), frontier AI-for-science (`ooda-standard/core/app/ai/...`), collections (`ooda-standard/core/collection/...`), and crypto/security (`ooda-standard/sec/{hash,capability,pqc,symmetric}/...`)—never re-implement duplicate local helpers!
-- Build & Verify: `make build && make test` (or `ooda build && ooda test`), then
-  `make verify`, `ooda check && ooda audit`, and `ooda-verify cycle` (`quorum_mask=255`).
+- **Local Agent Build & Audit Cap (Mistral Vibe)**: Use **3 concurrent Mistral M5 Flash (`mistral-5-0-flash`) agents** to build/implement across disjoint repos (hard cap: max 3 builders concurrently to protect workstation CPU/RAM) and **1 Mistral M5 Nano (`mistral-5-0-nano`) agent** (read-only) to independently test, audit everything, and provide concrete feedback for improvements.
